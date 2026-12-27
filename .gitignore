@@ -1,0 +1,23 @@
+# Virtual Environment
+.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Flask Secrets
+.flask_secret
+.env
+
+# Local Database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+database/*-wal
+database/*-shm
+
+# System Files
+.DS_Store
+Thumbs.db
+# Temporary patch instructions
+README_AUTH_PATCH.txt
