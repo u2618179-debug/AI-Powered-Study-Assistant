@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Results | Study Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .result-container {
+            max-width: 850px;
+            margin: 30px auto;
+        }
+
+        .score-card,
+        .answer-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .score-card {
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 42px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .score-percentage {
+            color: #666;
+        }
+
+        .answer-card h3 {
+            line-height: 1.5;
+        }
+
+        .answer-status {
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .correct {
+            color: #218838;
+        }
+
+        .incorrect {
+            color: #dc3545;
+        }
+
+        .answer-detail {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .explanation {
+            background: #f4f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .result-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .result-buttons a {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .retry-button {
+            background: #6c63ff;
+            color: white;
+        }
+
+        .dashboard-button {
+            background: #eee;
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            .result-container {
+                margin: 15px;
+            }
+
+            .result-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="history-page">
+
+        <a href="/" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <section class="history-heading">
+            <h1>🏆 Quiz Results</h1>
+            <p>Your quiz performance and answer review.</p>
+        </section>
+
+        <div class="result-container">
+
+            <!-- Score Summary -->
+
+            <section class="score-card">
+
+                <h2>Quiz Completed!</h2>
+
+                <p>
+                    Topic: <strong>{{ topic }}</strong>
+                </p>
+
+                <div class="score-number">
+                    {{ score }} / {{ total_questions }}
+                </div>
+
+                <p class="score-percentage">
+                    {% set percentage = (score / total_questions * 100)|round|int %}
+                    Your Score: {{ percentage }}%
+                </p>
+
+            </section>
+
+
+            <!-- Individual Answer Results -->
+
+            <h2>Answer Review</h2>
+
+            {% for result in results %}
+
+            <section class="answer-card">
+
+                <p>
+                    <strong>Question {{ loop.index }}</strong>
+                </p>
+
+                <h3>
+                    {{ result.question_text }}
+                </h3>
+
+
+                {% if result.selected_option == 'A' %}
+                    {% set selected_answer = result.option_a %}
+                {% elif result.selected_option == 'B' %}
+                    {% set selected_answer = result.option_b %}
+                {% elif result.selected_option == 'C' %}
+                    {% set selected_answer = result.option_c %}
+                {% else %}
+                    {% set selected_answer = result.option_d %}
+                {% endif %}
+
+
+                {% if result.correct_option == 'A' %}
+                    {% set correct_answer = result.option_a %}
+                {% elif result.correct_option == 'B' %}
+                    {% set correct_answer = result.option_b %}
+                {% elif result.correct_option == 'C' %}
+                    {% set correct_answer = result.option_c %}
+                {% else %}
+                    {% set correct_answer = result.option_d %}
+                {% endif %}
+
+
+                {% if result.is_correct %}
+
+                <p class="answer-status correct">
+                    ✓ Correct Answer
+                </p>
+
+                {% else %}
+
+                <p class="answer-status incorrect">
+                    ✗ Incorrect Answer
+                </p>
+
+                {% endif %}
+
+
+                <p class="answer-detail">
+                    <strong>Your Answer:</strong>
+                    {{ result.selected_option }}. {{ selected_answer }}
+                </p>
+
+                <p class="answer-detail">
+                    <strong>Correct Answer:</strong>
+                    {{ result.correct_option }}. {{ correct_answer }}
+                </p>
+
+
+                <div class="explanation">
+
+                    <strong>Explanation:</strong>
+
+                    <p>{{ result.explanation }}</p>
+
+                </div>
+
+            </section>
+
+            {% endfor %}
+
+
+            <!-- Navigation Buttons -->
+
+            <div class="result-buttons">
+
+                <a href="/generate-quiz" class="retry-button">
+                    Generate Another Quiz
+                </a>
+
+                <a href="/" class="dashboard-button">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <footer>
+            AI-Powered Study Assistant | UIT University
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | AI Study Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head><body class="auth-body"><main class="auth-page"><section class="auth-card">
+<div class="auth-logo">🎓</div><h1>Create Account</h1>
+<p class="auth-subtitle">Create your personal study space.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}
+<div class="flash-message {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<form method="POST" action="{{ url_for('register') }}" class="auth-form">
+<label for="name">Full Name</label><input type="text" id="name" name="name" maxlength="60" autocomplete="name" required>
+<label for="email">Email Address</label><input type="email" id="email" name="email" autocomplete="email" required>
+<label for="password">Password (at least 8 characters)</label><input type="password" id="password" name="password" minlength="8" autocomplete="new-password" required>
+<label for="confirm_password">Confirm Password</label><input type="password" id="confirm_password" name="confirm_password" minlength="8" autocomplete="new-password" required>
+<button type="submit">Create Account</button></form>
+<p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</section></main></body></html>

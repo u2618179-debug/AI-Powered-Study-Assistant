@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Study Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <h2>AI Study<br>Assistant</h2>
+                <p>Learn Smarter. Not Harder.</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/" class="active">🏠 Dashboard</a>
+                <a href="/notes">📝 My Notes</a>
+                <a href="/ask-ai">💬 Ask AI</a>
+                <a href="/summarize-pdf">📄 Summarize PDF</a>
+               <a href="/generate-quiz">🏆 Generate Quiz</a>
+                <a href="/history">🕒 Study History</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <button type="submit" class="logout-button">🚪 Log Out</button>
+                </form>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+<div class="topbar">
+
+    <div class="dashboard-heading">
+        <h1>My Learning Dashboard</h1>
+        <p>Your personal space to learn, explore and grow with AI.</p>
+    </div>
+<!-- Animated Robot Mascot -->
+
+<div class="robot-mascot" id="robotMascot">
+
+    <div class="robot-antenna">
+        <span></span>
+    </div>
+
+    <div class="robot-head">
+
+        <div class="robot-ear left"></div>
+        <div class="robot-ear right"></div>
+
+        <div class="robot-eyes">
+
+            <div class="robot-eye">
+                <span class="robot-pupil"></span>
+            </div>
+
+            <div class="robot-eye">
+                <span class="robot-pupil"></span>
+            </div>
+
+        </div>
+
+        <div class="robot-cheeks">
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="robot-mouth"></div>
+
+    </div>
+
+</div>
+    <div class="profile">👤 {{ session.get("user_name", "Student") }}</div>
+
+</div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }} dashboard-flash">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- Welcome Banner -->
+            <section class="welcome-banner">
+                <div>
+                    <h1>Welcome to Your Study Assistant!</h1>
+                    <p>Your AI study partner is here to help you learn and grow.</p>
+                </div>
+
+                <div class="welcome-icon">📚</div>
+            </section>
+
+<!-- Dashboard Statistics -->
+
+<section class="stats-grid">
+
+    <!-- Total Notes -->
+    <div class="stats-card notes-stat">
+
+        <div class="stats-icon">📝</div>
+
+        <div class="stats-info">
+            <p>Total Notes</p>
+            <h2>{{ stats.total_notes }}</h2>
+            <span>Your saved study notes</span>
+        </div>
+
+    </div>
+
+
+    <!-- Questions Asked -->
+    <div class="stats-card questions-stat">
+
+        <div class="stats-icon">💬</div>
+
+        <div class="stats-info">
+            <p>Questions Asked</p>
+            <h2>{{ stats.questions_asked }}</h2>
+            <span>Your AI questions</span>
+        </div>
+
+    </div>
+
+
+    <!-- Summaries Generated -->
+    <div class="stats-card summaries-stat">
+
+        <div class="stats-icon">📄</div>
+
+        <div class="stats-info">
+            <p>Summaries Generated</p>
+            <h2>{{ stats.summaries_generated }}</h2>
+            <span>Your study summaries</span>
+        </div>
+
+    </div>
+
+
+    <!-- Quizzes Generated -->
+    <div class="stats-card quizzes-stat">
+
+        <div class="stats-icon">🏆</div>
+
+        <div class="stats-info">
+            <p>Quizzes Generated</p>
+            <h2>{{ stats.quizzes_completed }}</h2>
+            <span>Your completed quizzes</span>
+        </div>
+
+    </div>
+
+</section>
+            <!-- Feature Cards -->
+            <section class="feature-grid" id="notes">
+
+                <a href="/notes" class="feature-card blue">
+                    <div class="feature-icon">📝</div>
+                    <h3>My Notes</h3>
+                    <p>Create and manage your study notes.</p>
+                    <span class="card-arrow">➜</span>
+                </a>
+
+                <a href="/ask-ai" class="feature-card green" id="ask-ai">
+                    <div class="feature-icon">💬</div>
+                    <h3>Ask AI</h3>
+                    <p>Get answers to your study questions.</p>
+                    <span class="card-arrow">➜</span>
+                </a>
+
+                <a href="/summarize-pdf" class="feature-card purple" id="pdf">
+                    <div class="feature-icon">📄</div>
+                    <h3>Summarize PDF</h3>
+                    <p>Turn lengthy PDFs into short summaries.</p>
+                    <span class="card-arrow">➜</span>
+                </a>
+
+                <a href="/generate-quiz" class="feature-card orange" id="quiz">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Generate Quiz</h3>
+                    <p>Test your knowledge with quizzes.</p>
+                    <span class="card-arrow">➜</span>
+                </a>
+
+                <a href="/history" class="feature-card teal" id="history">
+                    <div class="feature-icon">📊</div>
+                    <h3>Study History</h3>
+                    <p>Keep track of your learning activity.</p>
+                    <span class="card-arrow">➜</span>
+                </a>
+
+            </section>
+
+<!-- Recent Learning Activity -->
+
+<section class="recent-activity">
+
+    <div class="activity-heading">
+
+        <div>
+            <h2>⚡ Recent Learning Activity</h2>
+            <p>Keep track of your latest learning activities.</p>
+        </div>
+
+        <a href="/history">View All →</a>
+
+    </div>
+
+
+    <div class="activity-list">
+
+        {% for activity in recent_activity %}
+
+        <div class="activity-item">
+
+            <div class="activity-icon">
+
+                {% if activity.activity_type == 'Note Created' %}
+                    📝
+
+                {% elif activity.activity_type == 'question' %}
+                    💬
+
+                {% elif activity.activity_type == 'summary' %}
+                    📄
+
+                {% elif activity.activity_type == 'quiz' %}
+                    🏆
+
+                {% else %}
+                    📌
+                {% endif %}
+
+            </div>
+
+
+            <div class="activity-details">
+
+                <h3>
+                    {% if activity.activity_type == 'question' %}
+                        AI Question Asked
+                    {% elif activity.activity_type == 'summary' %}
+                        Summary Generated
+                    {% elif activity.activity_type == 'quiz' %}
+                        Quiz Activity
+                    {% else %}
+                        {{ activity.activity_type }}
+                    {% endif %}
+                </h3>
+
+                <p>{{ activity.activity_title }}</p>
+
+                <small>{{ activity.activity_detail }}</small>
+
+            </div>
+
+
+            <div class="activity-date">
+                {{ activity.created_at }}
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-activity">
+            <span>📚</span>
+            <h3>No Recent Activity</h3>
+            <p>Your learning activities will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+<!-- Daily Motivation Banner -->
+
+<section class="motivation-banner">
+
+    <div class="motivation-content">
+
+        <span class="motivation-label">
+            ✨ DAILY STUDY MOTIVATION
+        </span>
+
+        <h2 id="dailyQuote">
+            Great things take time. Keep learning, keep growing!
+        </h2>
+
+        <p>
+            Every small step you take today brings you closer
+            to your dreams.
+        </p>
+
+    </div>
+
+    <div class="motivation-art">
+        <span>🚀</span>
+        <span>📚</span>
+        <span>✨</span>
+    </div>
+
+</section>
+            <!-- Workspace -->
+            <section class="workspace-grid">
+
+                <!-- Ask AI Panel -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>✨ Ask AI Anything</h2>
+                        <button class="clear-button" type="button">Clear</button>
+                    </div>
+
+                    <div class="chat-message">
+                        <span class="bot-icon">🤖</span>
+                        <p>Hello! What would you like to learn today?</p>
+                    </div>
+
+<form class="question-box" action="/ask-ai" method="POST">
+
+    <input
+        type="text"
+        name="question"
+        placeholder="Type your question here..."
+        required
+    >
+
+    <button type="submit">➤</button>
+
+</form>
+                </div>
+
+
+                <!-- PDF Upload Panel -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>📄 Upload & Summarize PDF</h2>
+                    </div>
+
+                    <div class="upload-box">
+                        <div class="upload-icon">☁️</div>
+                        <p>Choose a PDF file to summarize</p>
+                        <input type="file" accept=".pdf">
+                    </div>
+
+                    <p class="upload-note">Get a simple summary of your study material.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Bottom Section -->
+            <section class="bottom-grid">
+
+                <!-- Quiz Panel -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>✅ Take a Quiz</h2>
+                    </div>
+
+                    <p class="quiz-description">
+                        Test your understanding of different subjects.
+                    </p>
+
+  <a href="/generate-quiz" class="primary-button">
+    Start a Quiz →
+</a>
+                </div>
+
+
+                <!-- Progress Panel -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>📊 Your Study Progress</h2>
+                    </div>
+
+                    <div class="progress-content">
+                        <div class="progress-circle">
+                            <span>0%</span>
+                        </div>
+
+                        <div class="progress-stats">
+                            <p>📝 Notes Created <strong>0</strong></p>
+                            <p>🏆 Quizzes Taken <strong>0</strong></p>
+                            <p>📄 Summaries Made <strong>0</strong></p>
+                            <p>💬 Questions Asked <strong>0</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <footer>
+                AI-Powered Study Assistant | UIT University
+            </footer>
+
+        </main>
+
+    </div>
+<script>
+
+/* Robot follows mouse cursor */
+
+const robot = document.getElementById("robotMascot");
+
+const pupils = document.querySelectorAll(".robot-pupil");
+
+document.addEventListener("mousemove", function(event) {
+
+    const rect = robot.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const x = (event.clientX - centerX) / (window.innerWidth / 2);
+    const y = (event.clientY - centerY) / (window.innerHeight / 2);
+
+    const moveX = Math.max(-1, Math.min(1, x));
+    const moveY = Math.max(-1, Math.min(1, y));
+
+    /* Move robot eyes */
+
+    pupils.forEach(function(pupil) {
+
+        pupil.style.transform =
+            `translate(${moveX * 5}px, ${moveY * 4}px)`;
+
+    });
+
+    /* Slightly rotate robot head */
+
+    robot.style.setProperty(
+        "--robot-tilt",
+        `${moveX * 6}deg`
+    );
+
+});
+
+</script>
+<script>
+
+// Daily Motivation Quotes
+
+const dailyQuotes = [
+
+    "Great things take time. Keep learning, keep growing!",
+
+    "Every expert was once a beginner.",
+
+    "Your future is created by what you learn today.",
+
+    "Small progress every day leads to big achievements.",
+
+    "Never stop learning because life never stops teaching.",
+
+    "Believe in your ability to learn something new.",
+
+    "Consistency is more powerful than perfection.",
+
+    "Your hard work today builds your success tomorrow.",
+
+    "Dream big, work hard and stay curious.",
+
+    "Every challenge is an opportunity to learn.",
+
+    "Success starts with the decision to try.",
+
+    "Keep moving forward, one step at a time.",
+
+    "Knowledge is an investment that always pays off.",
+
+    "You are capable of learning amazing things."
+
+];
+
+// Select a quote according to the current day
+
+const today = new Date();
+
+const startOfYear = new Date(today.getFullYear(), 0, 0);
+
+const dayNumber = Math.floor(
+    (today - startOfYear) / (1000 * 60 * 60 * 24)
+);
+
+const quoteIndex = dayNumber % dailyQuotes.length;
+
+document.getElementById("dailyQuote").textContent =
+    dailyQuotes[quoteIndex];
+
+</script>
+</body>
+</html>

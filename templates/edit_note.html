@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Note | AI Study Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="notes-page">
+
+        <a href="/notes" class="back-link">← Back to My Notes</a>
+
+        <section class="add-note-section">
+
+            <h1>Edit Your Note ✏️</h1>
+
+            <form action="{{ url_for('edit_note', note_id=note.note_id) }}"
+                  method="POST">
+
+                <input
+                    type="text"
+                    name="title"
+                    value="{{ note.title }}"
+                    placeholder="Note title"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="subject"
+                    value="{{ note.subject }}"
+                    placeholder="Subject"
+                    required
+                >
+
+                <textarea
+                    name="content"
+                    rows="7"
+                    required
+                >{{ note.content }}</textarea>
+
+                <button type="submit">Update Note</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

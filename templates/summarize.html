@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDF Summarizer | AI Study Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="history-page">
+
+        <a href="/" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <section class="history-heading">
+
+            <h1>📄 AI PDF Summarizer</h1>
+
+            <p>
+                Upload your study material and let AI create
+                an easy-to-understand summary.
+            </p>
+
+        </section>
+
+
+        <!-- PDF Upload Section -->
+
+        <section class="pdf-upload-panel">
+
+            <div class="pdf-welcome">
+
+                <span>📚</span>
+
+                <h2>Turn Long PDFs into Smart Summaries</h2>
+
+                <p>
+                    Upload your PDF and Qwen AI will summarize
+                    the important information for you.
+                </p>
+
+            </div>
+
+
+            <form action="/summarize-pdf"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="pdf-drop-area">
+
+                    <div class="pdf-icon">☁️</div>
+
+                    <h3>Choose Your Study PDF</h3>
+
+                    <p>Select a PDF file from your computer.</p>
+
+                    <input
+                        type="file"
+                        name="pdf_file"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+
+                    <small>Maximum file size: 5 MB</small>
+
+                </div>
+
+                <button type="submit" class="pdf-submit-button">
+                    ✨ Generate AI Summary
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Error Message -->
+
+        {% if error %}
+
+        <section class="pdf-result error-result">
+
+            <h2>⚠️ Something Went Wrong</h2>
+
+            <p>{{ error }}</p>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- AI Summary Result -->
+
+        {% if summary %}
+
+        <section class="pdf-result">
+
+            <div class="summary-heading">
+
+                <span>🤖</span>
+
+                <div>
+                    <h2>AI Generated Summary</h2>
+                    <p>File: {{ filename }}</p>
+                </div>
+
+            </div>
+
+            <div class="summary-content">
+                {{ summary }}
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <footer>
+            AI-Powered Study Assistant | UIT University
+        </footer>
+
+    </main>
+
+</body>
+</html>

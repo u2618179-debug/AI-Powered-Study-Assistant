@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study History | AI Study Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .history-list {
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .history-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .history-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .activity-badge {
+            background: #f0efff;
+            color: #635bdb;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .history-meta small {
+            color: #9299a8;
+        }
+
+        .history-card h3 {
+            color: #252b42;
+            margin-bottom: 10px;
+        }
+
+        .history-input {
+            color: #727b8b;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .history-details {
+            margin-top: 20px;
+            border-top: 1px solid #eeeeF5;
+            padding-top: 18px;
+        }
+
+        .history-details summary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: #f0efff;
+            color: #635bdb;
+            font-weight: bold;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .history-details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .history-details summary::after {
+            content: "+";
+            font-size: 20px;
+        }
+
+        .history-details[open] summary::after {
+            content: "−";
+        }
+
+        .history-response {
+            margin-top: 18px;
+            padding: 20px;
+            background: #f8f8fc;
+            border-radius: 10px;
+            color: #596477;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .empty-history {
+            text-align: center;
+            background: white;
+            padding: 45px 20px;
+            border-radius: 15px;
+        }
+
+        @media (max-width: 600px) {
+
+            .history-card {
+                padding: 18px;
+            }
+
+            .history-meta {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .history-response {
+                padding: 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="history-page">
+
+        <a href="/" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+
+        <section class="history-heading">
+
+            <h1>Study History 🕒</h1>
+
+            <p>Review your previous learning activities.</p>
+
+            <h3>Total Activities: {{ sessions|length }}</h3>
+
+        </section>
+
+
+        <section class="history-list">
+
+            {% for session in sessions %}
+
+            <article class="history-card">
+
+                <!-- Activity Information -->
+
+                <div class="history-meta">
+
+                    <span class="activity-badge">
+                        {{ session.session_type|replace('_', ' ')|title }}
+                    </span>
+
+                    <small>
+                        {{ session.created_at }}
+                    </small>
+
+                </div>
+
+
+                <!-- User Input -->
+
+                <h3>Your Input</h3>
+
+                <p class="history-input">
+                    {{ session.user_input }}
+                </p>
+
+
+                <!-- Expandable AI Response -->
+
+                <details class="history-details">
+
+                    <summary>
+                        View AI Response
+                    </summary>
+
+                    <div class="history-response">{{ session.ai_response or "No response saved yet." }}</div>
+
+                </details>
+
+            </article>
+
+            {% else %}
+
+            <div class="empty-history">
+
+                <h2>No Study History Yet</h2>
+
+                <p>
+                    Your previous AI activities will appear here.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <footer>
+            AI-Powered Study Assistant | UIT University
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
