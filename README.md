@@ -86,13 +86,13 @@ Before running the application, install:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_LINK
+git clone https://github.com/u2618179-debug/AI-Powered-Study-Assistant
 ```
 
 ### Step 2: Open the Project Folder
 
 ```bash
-cd ITC-Project
+cd AI-Powered-Study-Assistant
 ```
 
 ### Step 3: Create a Virtual Environment
